@@ -1,0 +1,29 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  phpcs:
+    name: phpcs (PSR-2 + PHPCompatibility)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: Install PHP_CodeSniffer and PHPCompatibility
+        run: composer global require --no-progress squizlabs/php_codesniffer:^3.13 phpcompatibility/php-compatibility:^9.3
+
+      - name: Register PHPCompatibility standard
+        run: ~/.composer/vendor/bin/phpcs --config-set installed_paths "$(composer global config home)/vendor/phpcompatibility/php-compatibility"
+
+      - name: phpcs (PSR-2, phpcs.xml.dist)
+        run: ~/.composer/vendor/bin/phpcs
+
+      - name: PHPCompatibility (testVersion 5.6-)
+        run: ~/.composer/vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 5.6- birthday_greeting.php

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="BirthdayGreeting">
+    <description>PSR-2. Исключения — формат тестового задания «всё в одном файле»
+        (несколько классов и side effects в bootstrap противоречат PSR-1 осознанно).</description>
+
+    <file>birthday_greeting.php</file>
+
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <rule ref="PSR2">
+        <!-- PSR-1: один класс на файл — нарушено намеренно (один файл задания) -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MultipleClasses"/>
+        <!-- PSR-1: символы вместе с side effects — bootstrap вызова контроллера -->
+        <exclude name="PSR1.Files.SideEffects.FoundWithSymbols"/>
+        <!-- PSR-1 требует namespace: Yii 1.1 работает только с глобальными классами -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
+    </rule>
+</ruleset>
